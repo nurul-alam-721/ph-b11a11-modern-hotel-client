@@ -1,5 +1,5 @@
 import React, { use } from "react";
-import { NavLink } from "react-router";
+import { Link, NavLink } from "react-router";
 import { AuthContext } from "../Provider/AuthProvider";
 
 const Navbar = () => {
@@ -75,6 +75,7 @@ const Navbar = () => {
           </button>
         )}
       </div>
+        <Link to={'/profile'}><img src={user?.photoURL} alt="User" className="w-10 h-10 object-cover rounded-full" /></Link>
     </div>
   );
 };

@@ -8,6 +8,8 @@ import Login from "../Pages/Login/Login";
 import Rooms from "../Pages/Rooms/Rooms";
 import MyRooms from "../Pages/Rooms/MyRooms";
 import PrivateRoute from "./PrivateRoute";
+import Profile from "../Pages/Profile/Profile";
+import UpdateProfile from "../Pages/Profile/UpdateProfile";
 
 export const router = createBrowserRouter([
   {
@@ -29,6 +31,12 @@ export const router = createBrowserRouter([
         {
             path: 'myRooms',
             element: <PrivateRoute><MyRooms></MyRooms></PrivateRoute>
+        },
+        {
+            path: 'profile', element:<PrivateRoute><Profile></Profile></PrivateRoute>
+        },
+        {
+            path: 'updateProfile', element:<PrivateRoute><UpdateProfile></UpdateProfile></PrivateRoute>
         }
 
     ]
