@@ -3,11 +3,26 @@ import { NavLink } from "react-router";
 import { AuthContext } from "../Provider/AuthProvider";
 
 const Navbar = () => {
-  const { user } = use(AuthContext);
+  const { user, signOutUser } = use(AuthContext);
+  const handleSignOut = () => {
+    signOutUser()
+      .then(() => {
+        console.log("User Sign OUt successfull");
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
   const navLinks = (
     <>
       <li>
-        <NavLink>Home</NavLink>
+        <NavLink to={"/"}>Home</NavLink>
+      </li>
+      <li>
+        <NavLink to={"/rooms"}>Rooms</NavLink>
+      </li>
+      <li>
+        <NavLink to={"/myRooms"}>My Rooms</NavLink>
       </li>
     </>
   );
@@ -55,7 +70,7 @@ const Navbar = () => {
             </button>
           </>
         ) : (
-          <button className="btn">
+          <button onClick={handleSignOut} className="btn">
             <NavLink to={"/login"}>Sign Out</NavLink>
           </button>
         )}

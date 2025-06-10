@@ -1,13 +1,17 @@
 import React, { use } from "react";
 import { AuthContext } from "../Provider/AuthProvider";
+import { useLocation, useNavigate } from "react-router";
 
 const GoogleLogin = () => {
     const {googleLogin} = use(AuthContext);
+    const navigate = useNavigate();
+    const location = useLocation();
 
     const handleGoogleLogin = () =>{
         googleLogin()
         .then(result=>{
             console.log(result.user);
+            navigate(location.state || '/')
         })
         .catch(error=>{
             console.log(error)

@@ -13,13 +13,19 @@
 
         e.target.email;
         const form = e.target;
+        const name = form.name.value;          
         const email = form.email.value;
-        const password = form.password.value;
-        console.log(email, password);
+        const password = form.password.value;          
+        const photo = form.photo.value;          
+        console.log(name, email, password, photo);
 
         createUser(email, password)
         .then(result=>{
-            console.log(result.user);
+            const user = result.user;
+            console.log(user);
+            user.displayName = name;
+            user.metadata.photURL = photo;
+            form.reset();
         })
         .catch(error=>{
             console.log(error);
@@ -49,12 +55,38 @@
 
                 <div className="form-control">
                     <label className="label">
+                    <span className="label-text font-medium">Name</span>
+                    </label>
+                    <input
+                    type="text"
+                    name="name"
+                    placeholder="Your Name"
+                    className="input input-bordered"
+                    required
+                    />
+                </div>
+
+                <div className="form-control">
+                    <label className="label">
                     <span className="label-text font-medium">Email</span>
                     </label>
                     <input
                     type="email"
                     name="email"
-                    placeholder="Email"
+                    placeholder="Your Email"
+                    className="input input-bordered"
+                    required
+                    />
+                </div>
+
+                <div className="form-control">
+                    <label className="label">
+                    <span className="label-text font-medium">Photo URL</span>
+                    </label>
+                    <input
+                    type="text"
+                    name="photo"
+                    placeholder="Your photo URL link"
                     className="input input-bordered"
                     required
                     />
@@ -67,7 +99,7 @@
                     <input
                     type="password"
                     name="password"
-                    placeholder="Password"
+                    placeholder="Enter Your Password"
                     className="input input-bordered"
                     required
                     />
