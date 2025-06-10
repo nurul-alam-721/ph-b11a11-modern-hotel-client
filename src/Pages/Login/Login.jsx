@@ -2,6 +2,7 @@ import React from "react";
 import loginLottie from "./../../assets/login-lottie.json";
 import { Link } from "react-router";
 import Lottie from "lottie-react";
+import GoogleLogin from "../../Shared/GoogleLogin";
 
 const Login = () => {
   return (
@@ -15,8 +16,12 @@ const Login = () => {
         <div className="card w-full max-w-sm bg-base-100 shadow-2xl">
           <div className="card-body">
             <form>
-              <h1 className="text-3xl font-bold text-center mb-4">Login</h1>
-
+              <h1 className="text-3xl font-bold text-center mb-4">
+                Welcome to Our Site
+              </h1>
+              <p className="text-xl text-center">
+                Please Login Your Account
+              </p>
               <div className="form-control">
                 <label className="label">
                   <span className="label-text font-medium">Email</span>
@@ -39,6 +44,8 @@ const Login = () => {
                 <button className="btn btn-neutral">Login</button>
               </div>
             </form>
+            
+              <GoogleLogin></GoogleLogin>
 
             <p className="text-sm text-center mt-4">
               New to Our Site?{" "}
