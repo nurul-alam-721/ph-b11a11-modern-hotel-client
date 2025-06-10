@@ -6,10 +6,10 @@ import Home from "../Pages/Home/Home";
 import SignUp from "../Pages/SignUp/SignUp";
 import Login from "../Pages/Login/Login";
 import Rooms from "../Pages/Rooms/Rooms";
-import MyRooms from "../Pages/Rooms/MyRooms";
 import PrivateRoute from "./PrivateRoute";
 import Profile from "../Pages/Profile/Profile";
 import UpdateProfile from "../Pages/Profile/UpdateProfile";
+import MyBookings from "../Pages/Rooms/MyBookings";
 
 export const router = createBrowserRouter([
   {
@@ -26,11 +26,13 @@ export const router = createBrowserRouter([
             path: 'login', Component: Login
         },
         {
-            path: 'rooms', Component: Rooms
+            path: 'rooms',
+            loader: ()=>fetch('http://localhost:3000/rooms').then(res=>res.json()),
+            Component: Rooms
         },
         {
-            path: 'myRooms',
-            element: <PrivateRoute><MyRooms></MyRooms></PrivateRoute>
+            path: 'myBookings',
+            element: <PrivateRoute><MyBookings></MyBookings></PrivateRoute>
         },
         {
             path: 'profile', element:<PrivateRoute><Profile></Profile></PrivateRoute>

@@ -1,6 +1,6 @@
 import React from 'react';
 
-const MyRooms = () => {
+const MyBookings = () => {
     return (
         <div>
             My Rooms Here
@@ -8,4 +8,4 @@ const MyRooms = () => {
     );
 };
 
-export default MyRooms;
+export default MyBookings;
