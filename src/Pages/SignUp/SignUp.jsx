@@ -1,128 +1,114 @@
 import React, { useContext } from "react";
-import registerLottie from "./../../assets/register-lottie.json";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import Lottie from "lottie-react";
+import registerLottie from "./../../assets/register-lottie.json";
 import GoogleLogin from "../../Shared/GoogleLogin";
 import { AuthContext } from "../../Provider/AuthProvider";
 import { updateProfile } from "firebase/auth";
+import Swal from "sweetalert2";
 
 const SignUp = () => {
   const { createUser } = useContext(AuthContext);
 
   const handleRegister = (e) => {
     e.preventDefault();
-
-    e.target.email;
     const form = e.target;
     const name = form.name.value;
     const email = form.email.value;
     const password = form.password.value;
     const photo = form.photo.value;
-    console.log(name, email, password, photo);
 
     createUser(email, password)
       .then((result) => {
         const user = result.user;
-        console.log(user);
-
         updateProfile(user, {
           displayName: name,
           photoURL: photo,
-        });
-
-        form.reset();
+        })
+          .then(() => {
+            form.reset();
+            Swal.fire({
+              icon: "success",
+              title: "Account Registration Successful!",
+              text: "Welcome to ModernHotel!",
+              timer: 1500,
+              showConfirmButton: false,
+            });
+          })
+          .catch((error) => {
+            Swal.fire({
+              icon: "error",
+              title: "Profile Update Failed",
+              text: error.message,
+            });
+          });
       })
-      .catch((error) => {
-        console.log(error);
+      .catch((err) => {
+        Swal.fire({
+          icon: "error",
+          title: "Registration Failed",
+          text: err.message,
+        });
       });
   };
+
   return (
-    <div className="hero min-h-screen bg-base-200">
-      <div className="hero-content flex-col lg:flex-row-reverse gap-10">
+    <div className="min-h-screen bg-white flex items-center justify-center px-4 py-8">
+      <div className="flex flex-col lg:flex-row-reverse gap-10 max-w-6xl w-full">
         <div className="w-full lg:w-1/2">
-          <Lottie
-            animationData={registerLottie}
-            loop={true}
-            className="w-full h-full"
-          />
+          <Lottie animationData={registerLottie} loop className="w-full h-full" />
         </div>
 
-        <div className="card w-full max-w-sm bg-base-100 shadow-2xl">
+        <div className="card w-full max-w-md bg-white shadow-md border border-gray-200">
           <div className="card-body">
-            <form onSubmit={handleRegister}>
-              <h1 className="text-3xl font-bold text-center mb-4">
-                Welcome to Our Site
-              </h1>
-              <p className="text-xl text-center">
-                Please Register Your Account
-              </p>
+            <h2 className="text-3xl font-bold text-center text-gray-900">Create an Account</h2>
+            <p className="text-center text-gray-600 mb-4">
+              Join to book rooms, manage bookings, and more.
+            </p>
 
-              <div className="form-control">
-                <label className="label">
-                  <span className="label-text font-medium">Name</span>
-                </label>
-                <input
-                  type="text"
-                  name="name"
-                  placeholder="Your Name"
-                  className="input input-bordered"
-                  required
-                />
-              </div>
-
-              <div className="form-control">
-                <label className="label">
-                  <span className="label-text font-medium">Email</span>
-                </label>
-                <input
-                  type="email"
-                  name="email"
-                  placeholder="Your Email"
-                  className="input input-bordered"
-                  required
-                />
-              </div>
-
-              <div className="form-control">
-                <label className="label">
-                  <span className="label-text font-medium">Photo URL</span>
-                </label>
-                <input
-                  type="url"
-                  name="photo"
-                  placeholder="Your photo URL link"
-                  className="input input-bordered"
-                  required
-                />
-              </div>
-
-              <div className="form-control mt-4">
-                <label className="label">
-                  <span className="label-text font-medium">Password</span>
-                </label>
-                <input
-                  type="password"
-                  name="password"
-                  placeholder="Enter Your Password"
-                  className="input input-bordered"
-                  required
-                />
-              </div>
-
-              <div className="form-control mt-4">
-                <button className="btn btn-neutral">Register</button>
-              </div>
+            <form onSubmit={handleRegister} className="space-y-4">
+              <input
+                type="text"
+                name="name"
+                placeholder="Full Name"
+                required
+                className="input w-full bg-gray-100 text-gray-900 border border-gray-300 focus:ring-2 focus:ring-gray-400 rounded-full"
+              />
+              <input
+                type="email"
+                name="email"
+                placeholder="Email Address"
+                required
+                className="input w-full bg-gray-100 text-gray-900 border border-gray-300 focus:ring-2 focus:ring-gray-400 rounded-full"
+              />
+              <input
+                type="url"
+                name="photo"
+                placeholder="Photo URL"
+                required
+                className="input w-full bg-gray-100 text-gray-900 border border-gray-300 focus:ring-2 focus:ring-gray-400 rounded-full"
+              />
+              <input
+                type="password"
+                name="password"
+                placeholder="Create a Password"
+                required
+                className="input w-full bg-gray-100 text-gray-900 border border-gray-300 focus:ring-2 focus:ring-gray-400 rounded-full"
+              />
+              <button
+                type="submit"
+                className="btn btn-neutral hover:bg-slate-700 w-full rounded-full font-semibold"
+              >
+                Register
+              </button>
             </form>
 
-            <GoogleLogin></GoogleLogin>
+            <GoogleLogin />
 
-            <p className="text-sm text-center mt-4">
+            <p className="text-sm text-center text-gray-600 mt-2">
               Already have an account?{" "}
-              <Link
-                to="/login"
-                className="text-blue-600 font-semibold link-hover"
-              >
-                Login
+              <Link to="/login" className="text-blue-600 hover:underline font-medium">
+                Login here
               </Link>
             </p>
           </div>

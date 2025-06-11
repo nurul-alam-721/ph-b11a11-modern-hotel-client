@@ -1,32 +1,50 @@
-import React, { use } from "react";
+import React, { useContext } from "react";
 import { AuthContext } from "../Provider/AuthProvider";
-import { useLocation, useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router-dom";
+import Swal from "sweetalert2";
 
 const GoogleLogin = () => {
-    const {googleLogin} = use(AuthContext);
-    const navigate = useNavigate();
-    const location = useLocation();
+  const { googleLogin } = useContext(AuthContext);
+  const navigate = useNavigate();
+  const location = useLocation();
 
-    const handleGoogleLogin = () =>{
-        googleLogin()
-        .then(result=>{
-            console.log(result.user);
-            navigate(location.state || '/')
-        })
-        .catch(error=>{
-            console.log(error)
-        })
-    }
+  const handleGoogleLogin = () => {
+    googleLogin()
+      .then((result) => {
+        console.log(result.user);
+        Swal.fire({
+          icon: "success",
+          title: "Successfully Logged in to Your Account!",
+          timer: 1200,
+          showConfirmButton: false,
+        });
+        navigate(location.state || "/");
+      })
+      .catch((error) => {
+        console.log(error);
+        Swal.fire({
+          icon: "error",
+          title: "Google Login Failed",
+          text: error.message,
+        });
+      });
+  };
+
   return (
     <div>
-      <div className="divider">OR</div>
-      <button onClick={handleGoogleLogin} className="btn w-full bg-white text-black border-[#e5e5e5]">
+      <div className="divider text-gray-600 before:bg-gray-300 after:bg-gray-300">OR</div>
+
+      <button
+        onClick={handleGoogleLogin}
+        className="btn w-full rounded-full hover:bg-slate-100 bg-white text-black border-[#e5e5e5]"
+      >
         <svg
           aria-label="Google logo"
           width="16"
           height="16"
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 512 512"
+          className="inline-block mr-2"
         >
           <g>
             <path d="m0 0H512V512H0" fill="#fff"></path>

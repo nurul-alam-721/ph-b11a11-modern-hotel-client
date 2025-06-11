@@ -1,7 +1,8 @@
 import React, { useContext } from "react";
 import { AuthContext } from "../../Provider/AuthProvider";
 import { updateProfile } from "firebase/auth";
-import { Link, useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router-dom";
+import Swal from "sweetalert2";
 
 const UpdateProfile = () => {
   const { user } = useContext(AuthContext);
@@ -18,11 +19,20 @@ const UpdateProfile = () => {
       photoURL: photo,
     })
       .then(() => {
-        console.log("Profile updated");
-        navigate("/profile"); // Redirect back
+        Swal.fire({
+          icon: "success",
+          title: "Profile Updated!",
+          timer: 1500,
+          showConfirmButton: false,
+        });
+        navigate("/profile");
       })
       .catch((error) => {
-        console.error(error);
+        Swal.fire({
+          icon: "error",
+          title: "Update Failed",
+          text: error.message,
+        });
       });
   };
 
