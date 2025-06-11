@@ -10,6 +10,7 @@ import PrivateRoute from "./PrivateRoute";
 import Profile from "../Pages/Profile/Profile";
 import UpdateProfile from "../Pages/Profile/UpdateProfile";
 import MyBookings from "../Pages/Rooms/MyBookings";
+import RoomDetails from "../Pages/Rooms/RoomDetails";
 
 export const router = createBrowserRouter([
   {
@@ -39,6 +40,10 @@ export const router = createBrowserRouter([
         },
         {
             path: 'updateProfile', element:<PrivateRoute><UpdateProfile></UpdateProfile></PrivateRoute>
+        },{
+            path:'roomDetails/:id',
+            loader: ({params})=>fetch(`http://localhost:3000/rooms/${params.id}`).then(res=>res.json()),
+            element: <PrivateRoute><RoomDetails></RoomDetails></PrivateRoute>
         }
 
     ]

@@ -5,9 +5,9 @@ import Footer from '../Shared/Footer';
 
 const RootLayout = () => {
     return (
-        <div>
+        <div className='bg-white'>
             <Navbar></Navbar>
-            <div className='max-w-11/12 mx-auto'>
+            <div className='px-4 md:px-6 lg:px-12'>
                 <Outlet></Outlet>
             </div>
             <Footer></Footer>
