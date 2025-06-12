@@ -5,6 +5,7 @@ const RoomsCard = ({ room }) => {
   const { _id, name, image, price, available, description } = room;
 
   return (
+   <Link to={`/roomDetails/${_id}`}>
     <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-lg transition-all duration-300 group">
       <div className="relative overflow-hidden">
         <img
@@ -34,15 +35,9 @@ const RoomsCard = ({ room }) => {
           <span className="text-gray-500 text-sm font-medium">Price</span>
           <span className="text-2xl font-bold text-gray-900">${price}</span>
         </div>
-
-        <Link
-          to={`/roomDetails/${_id}`}
-          className="block w-full bg-gray-900 hover:bg-gray-800 text-white text-center font-medium py-3 px-6 rounded-lg transition-colors duration-200"
-        >
-          View Details
-        </Link>
       </div>
     </div>
+   </Link>
   );
 };
 

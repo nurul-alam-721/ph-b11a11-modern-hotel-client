@@ -9,7 +9,7 @@ import Rooms from "../Pages/Rooms/Rooms";
 import PrivateRoute from "./PrivateRoute";
 import Profile from "../Pages/Profile/Profile";
 import UpdateProfile from "../Pages/Profile/UpdateProfile";
-import MyBookings from "../Pages/Rooms/MyBookings";
+import MyBookings from "../Pages/MyBookings/MyBookings";
 import RoomDetails from "../Pages/Rooms/RoomDetails";
 
 export const router = createBrowserRouter([
