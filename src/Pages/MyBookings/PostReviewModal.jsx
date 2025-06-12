@@ -70,7 +70,7 @@ const PostReviewModal = ({ isOpen, onRequestClose, booking, onReviewSuccess }) =
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700">Rating</label>
+          <label className="block text-sm font-medium text-gray-700">Rate the hotel</label>
           <ReactStars
             count={5}
             onChange={setRating}
@@ -79,8 +79,7 @@ const PostReviewModal = ({ isOpen, onRequestClose, booking, onReviewSuccess }) =
             value={rating}
           />
         </div>
-        <div>
-          <label className="block text-sm font-medium text-gray-700">Comment</label>
+        <div className='border border-blue-200 rounded-2xl'>
           <textarea
             value={comment}
             onChange={(e) => setComment(e.target.value)}
