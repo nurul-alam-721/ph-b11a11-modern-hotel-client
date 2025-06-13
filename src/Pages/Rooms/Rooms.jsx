@@ -1,6 +1,6 @@
 import React from 'react';
 import { useLoaderData } from 'react-router';
-import RoomsCard from './RoomsCard';
+import RoomsCard from '../../Shared/RoomsCard';
 
 const Rooms = () => {
     const rooms = useLoaderData();
