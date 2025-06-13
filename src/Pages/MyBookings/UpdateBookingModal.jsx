@@ -97,9 +97,9 @@ const UpdateBookingModal = ({
           <div>
             <label
               htmlFor="new-date"
-              className="block mb-1 text-sm font-medium text-gray-800"
+              className="block mb-1 text-sm font-semibold text-gray-800"
             >
-              Select New Date
+              Select New Booking Date
             </label>
             <div className="relative">
               <input
@@ -115,7 +115,7 @@ const UpdateBookingModal = ({
             </div>
             {newDate && (
               <p className="text-sm text-gray-600 mt-2">
-                New Date:{" "}
+                New Booking Date:{" "}
                 <span className="font-medium">{formatDate(newDate)}</span>
               </p>
             )}
