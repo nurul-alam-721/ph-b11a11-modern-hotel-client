@@ -34,7 +34,7 @@ const HotelReviewModal = ({
       user: user.displayName,
       rating,
       comment,
-      timestamp: new Date().toLocaleString(),
+      timestamp: new Date().toISOString(), // consistent date format
     };
 
     axios
@@ -58,44 +58,69 @@ const HotelReviewModal = ({
     <Modal
       isOpen={isOpen}
       onRequestClose={onRequestClose}
-      className="bg-white rounded-lg shadow-xl max-w-lg mx-auto mt-20 p-6"
+      className="bg-white text-black rounded-lg shadow-xl max-w-lg w-full mx-auto mt-24 p-6"
       overlayClassName="fixed inset-0 bg-black/60 flex items-center justify-center z-50"
     >
-      <h2 className="text-2xl font-bold mb-4">Review {booking?.name}</h2>
+      <h2 className="text-2xl font-bold mb-6 text-center text-gray-900">
+        Review {booking?.name}
+      </h2>
 
-      <div className="space-y-4">
-        <input
-          type="text"
-          value={user?.displayName}
-          readOnly
-          className="w-full bg-gray-100 rounded-md p-2"
-        />
+      <div className="space-y-5">
+        <div>
+          <label className="block text-sm font-medium mb-1">
+            Your Name
+          </label>
+          <input
+            type="text"
+            value={user?.displayName}
+            readOnly
+            className="w-full bg-gray-100 border border-gray-300 rounded-md p-2 text-black"
+          />
+        </div>
 
         <div>
-          <label className="text-sm font-medium">Rate the hotel</label>
-          <div className="flex items-center gap-3">
-            <ReactStars count={5} onChange={setRating} size={30} value={rating} color2="#ffd700" />
-            <span>{rating.toFixed(1)}</span>
+          <label className="block text-sm font-medium mb-2">
+            Rate the hotel
+          </label>
+          <div className="flex items-center gap-1">
+            <div>
+              <ReactStars
+              count={5}
+              onChange={setRating}
+              size={28}
+              value={rating}
+              color2="#ffd700"
+            />
+            </div>
+            <div className="text-xl font-semibold text-gray-600">{rating.toFixed(1)}</div>
           </div>
         </div>
 
-        <textarea
-          value={comment}
-          onChange={(e) => setComment(e.target.value)}
-          rows="4"
-          className="w-full border rounded-md p-2"
-          placeholder="Share your experience..."
-        />
+        <div>
+          <label className="block text-sm font-medium mb-1">
+            Your Review
+          </label>
+          <textarea
+            value={comment}
+            onChange={(e) => setComment(e.target.value)}
+            rows="4"
+            className="w-full border border-gray-300 rounded-md p-3 text-black bg-white focus:outline-none focus:ring-1 focus:ring-gray-500"
+            placeholder="Share your experience..."
+          />
+        </div>
       </div>
 
       <div className="flex justify-end gap-4 mt-6">
-        <button onClick={onRequestClose} className="px-4 py-2 bg-gray-200 rounded-md">
+        <button
+          onClick={onRequestClose}
+          className="px-4 py-2 bg-gray-200 text-black rounded-md hover:bg-gray-300"
+        >
           Cancel
         </button>
         <button
           onClick={handlePostReview}
           disabled={isSubmittingReview}
-          className="px-4 py-2 bg-purple-600 text-white rounded-md disabled:bg-purple-300"
+          className="px-4 py-2 bg-black hover:bg-gray-700 text-white rounded-md disabled:bg-gray-300 transition"
         >
           {isSubmittingReview ? "Submitting..." : "Submit Review"}
         </button>

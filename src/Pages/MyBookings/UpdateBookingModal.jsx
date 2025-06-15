@@ -134,8 +134,8 @@ const UpdateBookingModal = ({
             disabled={isUpdating || !newDate}
             className={`px-6 py-2 text-sm font-medium text-white rounded-lg ${
               isUpdating || !newDate
-                ? "bg-blue-300 cursor-not-allowed"
-                : "bg-blue-600 hover:bg-blue-700"
+                ? "bg-gray-600 cursor-not-allowed"
+                : "bg-black hover:bg-gray-700"
             }`}
           >
             {isUpdating ? (

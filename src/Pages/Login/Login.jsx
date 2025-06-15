@@ -1,15 +1,17 @@
-import React, { useContext } from "react";
+import React, { useContext, useState } from "react";
 import loginLottie from "./../../assets/login-lottie.json";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Lottie from "lottie-react";
 import GoogleLogin from "../../Shared/GoogleLogin";
 import { AuthContext } from "../../Provider/AuthProvider";
 import Swal from "sweetalert2";
+import { Eye, EyeOff } from "lucide-react";
 
 const Login = () => {
   const { loginUser, setUser } = useContext(AuthContext);
   const location = useLocation();
   const navigate = useNavigate();
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleLogin = (e) => {
     e.preventDefault();
@@ -66,19 +68,25 @@ const Login = () => {
                 />
               </div>
 
-              <div>
+              <div className="relative">
                 <label className="block mb-1 font-medium text-gray-700">Password</label>
                 <input
-                  type="password"
+                  type={showPassword ? "text" : "password"}
                   name="password"
                   placeholder="Password"
                   required
-                  className="input w-full bg-gray-100 text-gray-900 border border-gray-300 focus:ring-2 focus:ring-gray-400 rounded-full"
+                  className="input w-full bg-gray-100 text-gray-900 border border-gray-300 focus:ring-2 focus:ring-gray-400 rounded-full pr-10"
                 />
+                <span
+                  className="absolute right-5 top-9 text-gray-600 cursor-pointer z-10"
+                  onClick={() => setShowPassword(!showPassword)}
+                >
+                  {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+                </span>
               </div>
 
               <div className="text-center">
-                <a className="text-sm text-blue-600 hover:underline">
+                <a className="text-sm text-blue-600 hover:underline cursor-pointer">
                   Forgot password?
                 </a>
               </div>

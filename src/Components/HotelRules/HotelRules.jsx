@@ -4,7 +4,7 @@ import { FaIdCard, FaClock, FaBed, FaWifi, FaBan, FaUtensils } from "react-icons
 
 const HotelRules = () => (
   <div className="min-h-screen py-16 px-6 md:px-16">
-    <h2 className="text-4xl font-bold text-center text-indigo-800 mb-4">
+    <h2 className="text-4xl font-bold text-center text-gray-900 mb-4">
       Hotel Rules & Regulations
     </h2>
     <p className="text-center text-gray-400 text-md max-w-md mx-auto mb-12">

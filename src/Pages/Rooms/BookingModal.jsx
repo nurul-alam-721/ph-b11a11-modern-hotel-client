@@ -1,6 +1,7 @@
 // src/components/BookingModal.jsx
 import React from "react";
 import Modal from "react-modal";
+import { CalendarDays, Mail, DollarSign, Hotel } from "lucide-react";
 
 Modal.setAppElement("#root");
 
@@ -17,27 +18,55 @@ const BookingModal = ({
     <Modal
       isOpen={isOpen}
       onRequestClose={onRequestClose}
-      className="bg-white rounded-lg shadow-xl max-w-lg mx-auto mt-20 p-6"
+      className="bg-white text-black rounded-lg shadow-2xl max-w-xl w-full mx-auto mt-20 p-6 relative"
       overlayClassName="fixed inset-0 bg-black/60 flex items-center justify-center z-50"
     >
-      <h2 className="text-2xl font-bold mb-4">Confirm Your Booking</h2>
-      <div className="bg-gray-50 rounded-lg p-4 space-y-2">
-        <p>Room: {room.name}</p>
-        <p>Guest: {user?.email}</p>
-        <p>Date: {selectedDate.toISOString().split("T")[0]}</p>
-        <p>Total Price: ${room.price}</p>
+      <h2 className="text-3xl font-bold text-center mb-6 text-gray-900">
+        Confirm Your Booking
+      </h2>
+      <div className="bg-gray-50 border border-gray-200 rounded-lg p-5 space-y-4 text-sm shadow-sm">
+        <div className="flex items-center justify-between">
+          <span className="flex items-center gap-2 text-gray-600">
+            <Hotel size={18} /> Room
+          </span>
+          <span className="text-gray-900 font-semibold">{room.name}</span>
+        </div>
+
+        <div className="flex items-center justify-between">
+          <span className="flex items-center gap-2 text-gray-600">
+            <Mail size={18} /> Guest
+          </span>
+          <span className="text-gray-900">{user?.email}</span>
+        </div>
+
+        <div className="flex items-center justify-between">
+          <span className="flex items-center gap-2 text-gray-600">
+            <CalendarDays size={18} /> Date
+          </span>
+          <span className="text-gray-900">
+            {selectedDate.toISOString().split("T")[0]}
+          </span>
+        </div>
+
+        <div className="flex items-center justify-between">
+          <span className="flex items-center gap-2 text-gray-600">
+            <DollarSign size={18} /> Total Price
+          </span>
+          <span className="text-gray-900 font-semibold">${room.price}</span>
+        </div>
       </div>
+
       <div className="flex justify-end gap-4 mt-6">
         <button
           onClick={onRequestClose}
-          className="px-4 py-2 bg-gray-200 rounded-md"
+          className="px-5 py-2 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded-md font-medium border transition"
         >
           Cancel
         </button>
         <button
           onClick={onConfirm}
           disabled={isBooking}
-          className="px-4 py-2 bg-blue-600 text-white rounded-md disabled:bg-blue-300"
+          className="px-5 py-2 bg-black hover:bg-gray-700 text-white rounded-md font-medium transition disabled:opacity-50"
         >
           {isBooking ? "Processing..." : "Confirm & Book"}
         </button>

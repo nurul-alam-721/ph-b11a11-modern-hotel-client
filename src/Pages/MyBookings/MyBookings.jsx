@@ -14,7 +14,6 @@ import { FaCalendarAlt, FaStar, FaTimes } from "react-icons/fa";
 const MyBookings = () => {
   const { user } = useContext(AuthContext);
   const [bookings, setBookings] = useState([]);
-  const [loading, setLoading] = useState(true);
   const [modalType, setModalType] = useState(null);
   const [selectedBooking, setSelectedBooking] = useState(null);
 
@@ -22,31 +21,43 @@ const MyBookings = () => {
     axios
       .get(`http://localhost:3000/bookings?email=${user.email}`)
       .then((res) => setBookings(res.data))
-      .catch(() => Swal.fire("Error", "Failed to fetch bookings", "error"))
-      .finally(() => setLoading(false));
+      .catch(() => Swal.fire("Error", "Failed to fetch bookings", "error"));
   }, [user]);
 
-  const handleCancel = (id) => {
+  const handleCancel = (id, bookingDate) => {
+  const today = new Date();
+  const booking = new Date(bookingDate);
+
+  const diffTime = booking.getTime() - today.getTime();
+  const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+  if (diffDays < 1) {
     Swal.fire({
-      title: "Cancel this booking?",
       icon: "warning",
-      showCancelButton: true,
-      confirmButtonText: "Yes, cancel it!",
-    }).then((result) => {
-      if (result.isConfirmed) {
-        axios.delete(`http://localhost:3000/bookings/${id}`).then((res) => {
-          if (res.data.deletedCount) {
-            setBookings((prev) => prev.filter((b) => b._id !== id));
-            Swal.fire(
-              "Cancelled!",
-              "Your booking has been cancelled.",
-              "success"
-            );
-          }
-        });
-      }
+      title: "Cancellation Not Allowed",
+      text: "You can only cancel a booking at least 1 day before the booked date.",
     });
-  };
+    return;
+  }
+
+  Swal.fire({
+    title: "Cancel this booking?",
+    text: "This action cannot be undone.",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonText: "Yes, cancel it!",
+    cancelButtonText: "No",
+  }).then((result) => {
+    if (result.isConfirmed) {
+      axios.delete(`http://localhost:3000/bookings/${id}`).then((res) => {
+        if (res.data.deletedCount) {
+          setBookings((prev) => prev.filter((b) => b._id !== id));
+          Swal.fire("Cancelled!", "Your booking has been cancelled.", "success");
+        }
+      });
+    }
+  });
+};
 
   const handleModal = (type, booking) => {
     setSelectedBooking(booking);
@@ -94,7 +105,7 @@ const MyBookings = () => {
             <div className="flex flex-col md:flex-row gap-1 whitespace-nowrap items-center">
               <button
                 onClick={() => handleModal("update", booking)}
-                className="bg-blue-600 hover:bg-blue-700 text-white text-xs px-3 py-1 rounded flex items-center gap-1"
+                className="bg-green-600 hover:bg-blue-700 text-white text-xs px-3 py-1 rounded flex items-center gap-1"
               >
                 <FaCalendarAlt /> Update
               </button>
@@ -105,7 +116,7 @@ const MyBookings = () => {
                 <FaStar className="text-yellow-300" /> Review
               </button>
               <button
-                onClick={() => handleCancel(booking._id)}
+                onClick={() => handleCancel(booking._id, booking.date)}
                 className="bg-red-600 hover:bg-red-700 text-white text-xs px-3 py-1 rounded flex items-center gap-1"
               >
                 <FaTimes /> Cancel
@@ -123,13 +134,6 @@ const MyBookings = () => {
     columns,
     getCoreRowModel: getCoreRowModel(),
   });
-
-  if (loading)
-    return (
-      <div className="text-center text-green-600 my-20 text-xl">
-        Loading your bookings.....
-      </div>
-    );
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-12">

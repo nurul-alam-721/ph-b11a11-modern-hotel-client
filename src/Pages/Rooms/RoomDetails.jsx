@@ -1,10 +1,10 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useState, useRef } from "react";
 import { useLoaderData } from "react-router-dom";
 import Swal from "sweetalert2";
 import { AuthContext } from "../../Provider/AuthProvider";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-import { Star, MapPin } from "lucide-react";
+import { Star, MapPin, Calendar } from "lucide-react";
 import axios from "axios";
 import BookingModal from "./BookingModal";
 
@@ -16,6 +16,8 @@ const RoomDetails = () => {
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isBooking, setIsBooking] = useState(false);
+
+  const datePickerRef = useRef(null);
 
   const handleBookNow = () => {
     if (!user) {
@@ -66,7 +68,6 @@ const RoomDetails = () => {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Hero Section */}
       <div className="relative h-96 md:h-[500px] overflow-hidden">
         <img
           src={room.image}
@@ -85,10 +86,8 @@ const RoomDetails = () => {
         </div>
       </div>
 
-      {/* Main Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-          {/* Room Info */}
           <div className="lg:col-span-2 space-y-10">
             <div className="bg-white p-8 rounded-lg shadow-sm">
               <h2 className="text-3xl font-bold mb-4 text-gray-800 border-b pb-4">
@@ -130,7 +129,7 @@ const RoomDetails = () => {
                         </div>
                       </div>
                       <p className="text-sm text-gray-500 mb-3">
-                        {new Date(review.timestamp).toLocaleDateString()}
+                        {new Date(review.timestamp || review.date).toLocaleDateString()}
                       </p>
                       <p className="text-gray-600 leading-relaxed">
                         {review.comment}
@@ -146,35 +145,49 @@ const RoomDetails = () => {
             </div>
           </div>
 
-          {/* Booking Panel */}
+         
           <div className="lg:col-span-1">
             <div className="bg-white rounded-lg shadow-lg p-6 sticky top-6">
               <div className="text-center mb-5">
                 <span className="text-4xl font-bold text-gray-900">
                   ${room.price}
                 </span>
-                <span className="text-lg font-normal text-gray-500"> / night</span>
+                <span className="text-lg font-normal text-gray-500">
+                  {" "} / night
+                </span>
               </div>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-lg font-medium text-gray-700 mb-2">
                     Booking Date
                   </label>
-                  <DatePicker
-                    selected={selectedDate}
-                    onChange={(date) => setSelectedDate(date)}
-                    minDate={new Date()}
-                    dateFormat="dd-MM-yyyy"
-                    className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
-                  />
+                  <div className="flex items-center gap-2 border border-gray-300 rounded-lg p-2 bg-white">
+                    <button
+                      type="button"
+                      onClick={() => datePickerRef.current.setFocus()}
+                      className="text-gray-500"
+                    >
+                      <Calendar size={20} />
+                    </button>
+                    <DatePicker
+                      selected={selectedDate}
+                      onChange={(date) => setSelectedDate(date)}
+                      minDate={new Date()}
+                      dateFormat="dd-MM-yyyy"
+                      className="w-full outline-none text-gray-800"
+                      placeholderText="Select date"
+                      ref={datePickerRef}
+                    />
+                  </div>
                 </div>
+
                 <button
                   onClick={handleBookNow}
                   disabled={!room.available}
                   className={`w-full py-3 px-6 rounded-lg font-semibold text-white transition-all duration-300 ${
                     room.available
-                      ? "bg-blue-600 hover:bg-blue-700 shadow-md hover:shadow-lg transform hover:-translate-y-1"
+                      ? "bg-black hover:bg-gray-700 shadow-md hover:shadow-lg transform hover:-translate-y-1"
                       : "bg-gray-400 cursor-not-allowed"
                   }`}
                 >

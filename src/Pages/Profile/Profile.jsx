@@ -26,7 +26,7 @@ const Profile = () => {
                   Email: <span className="font-medium">{user.email}</span>
                 </p>
               </div>
-              <button className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-full font-medium shadow transition duration-200">
+              <button className="bg-black hover:bg-gray-700 text-white px-5 py-2 rounded-full font-medium shadow transition duration-200">
                <Link to="/updateProfile">Update Profile</Link>
               </button>
             </div>
