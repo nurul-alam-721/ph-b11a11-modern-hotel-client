@@ -3,8 +3,13 @@ import Banner from '../../Components/Banner/Banner';
 import HotelRules from '../../Components/HotelRules/HotelRules';
 import TopRooms from '../../Components/TopRooms/TopRooms';
 import SpecialOfferModal from '../../Components/OfferModal/SpecialOfferModal';
+import HotelMap from '../../Components/HotelMap/HotelMap';
+import { Helmet } from 'react-helmet';
+import WhyChooseUs from '../../Components/WhyChooseUs/WhyChooseUs';
 
 const TopRoomsPromise = fetch('http://localhost:3000/rooms/top-rooms').then(res => res.json());
+
+const roomPromise = fetch('http://localhost:3000/rooms').then(res=>res.json());
 
 const Home = () => {
   const [showOffer, setShowOffer] = useState(false);
@@ -18,16 +23,23 @@ const Home = () => {
 
   return (
     <div>
+        <Helmet>
+            <title>ModernHOTEL | Home</title>
+        </Helmet>
       <div className="relative">
         <Banner />
         <SpecialOfferModal isOpen={showOffer} onClose={() => setShowOffer(false)} />
       </div>
 
+      
+        <HotelMap roomPromise={roomPromise} />
+
       <Suspense fallback={<span className="loading loading-infinity loading-xl"></span>}>
         <TopRooms TopRoomsPromise={TopRoomsPromise} />
       </Suspense>
 
-      <HotelRules />
+      <HotelRules></HotelRules>
+      <WhyChooseUs></WhyChooseUs>
     </div>
   );
 };

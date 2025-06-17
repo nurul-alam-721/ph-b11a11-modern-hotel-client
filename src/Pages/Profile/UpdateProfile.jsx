@@ -3,6 +3,7 @@ import { AuthContext } from "../../Provider/AuthProvider";
 import { updateProfile } from "firebase/auth";
 import { Link, useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
+import { Helmet } from "react-helmet";
 
 const UpdateProfile = () => {
   const { user } = useContext(AuthContext);
@@ -38,6 +39,9 @@ const UpdateProfile = () => {
 
   return (
     <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4">
+      <Helmet>
+        <title>ModernHOTEL | Update-Profile</title>
+      </Helmet>
       <div className="bg-blue-50 p-8 rounded-lg shadow-lg w-full max-w-md border">
         <div className="text-center mb-8">
           <h2 className="text-2xl font-bold text-gray-800">Update Profile</h2>

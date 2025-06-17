@@ -10,6 +10,7 @@ import Swal from "sweetalert2";
 import UpdateBookingModal from "./UpdateBookingModal";
 import HotelReviewModal from "./HotelReviewModal";
 import { FaCalendarAlt, FaStar, FaTimes } from "react-icons/fa";
+import { Helmet } from "react-helmet";
 
 const MyBookings = () => {
   const { user } = useContext(AuthContext);
@@ -24,14 +25,19 @@ const MyBookings = () => {
       .catch(() => Swal.fire("Error", "Failed to fetch bookings", "error"));
   }, [user]);
 
-  const handleCancel = (id, bookingDate) => {
+ const handleCancel = (id, bookingDate) => {
   const today = new Date();
-  const booking = new Date(bookingDate);
+  today.setHours(0, 0, 0, 0);
+
+ 
+  const [year, month, day] = bookingDate.split("-").map(Number);
+  const booking = new Date(year, month - 1, day);
+  booking.setHours(0, 0, 0, 0);
 
   const diffTime = booking.getTime() - today.getTime();
   const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
 
-  if (diffDays < 1) {
+  if (diffDays <= 1) {
     Swal.fire({
       icon: "warning",
       title: "Cancellation Not Allowed",
@@ -58,6 +64,7 @@ const MyBookings = () => {
     }
   });
 };
+
 
   const handleModal = (type, booking) => {
     setSelectedBooking(booking);
@@ -137,12 +144,15 @@ const MyBookings = () => {
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-12">
+      <Helmet>
+        <title>ModernHOTEL | My-Bookings</title>
+      </Helmet>
       <h1 className="text-4xl font-bold mb-8 text-center text-gray-800">
         My Bookings
       </h1>
 
       {bookings.length === 0 ? (
-        <p className="text-center text-gray-500 text-lg">
+        <p className="text-center max-w-xl mx-auto text-gray-800 text-xl border border-slate-300 px-12 py-12 rounded-4xl">
           You have no bookings yet.
         </p>
       ) : (

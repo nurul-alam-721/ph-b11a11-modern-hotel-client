@@ -7,6 +7,7 @@ import "react-datepicker/dist/react-datepicker.css";
 import { Star, MapPin, Calendar } from "lucide-react";
 import axios from "axios";
 import BookingModal from "./BookingModal";
+import { Helmet } from "react-helmet";
 
 const RoomDetails = () => {
   const initialRoomData = useLoaderData();
@@ -67,7 +68,11 @@ const RoomDetails = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+   <div>
+    <Helmet>
+      <title>ModernHOTEL | Room-Details</title>
+    </Helmet>
+         <div className="min-h-screen bg-gray-50 my-8">
       <div className="relative h-96 md:h-[500px] overflow-hidden">
         <img
           src={room.image}
@@ -81,7 +86,7 @@ const RoomDetails = () => {
           </h1>
           <div className="flex items-center gap-2 mt-2 text-lg">
             <MapPin size={20} />
-            <span>{room.location || "Prime Location"}</span>
+            <span>{room.location}</span>
           </div>
         </div>
       </div>
@@ -215,6 +220,7 @@ const RoomDetails = () => {
         isBooking={isBooking}
       />
     </div>
+   </div>
   );
 };
 

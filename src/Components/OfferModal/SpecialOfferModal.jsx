@@ -1,36 +1,31 @@
 import React from "react";
 import { X, Star } from "lucide-react";
+import { Link } from "react-router";
 
 const SpecialOfferModal = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-1000 pt-16 bg-black/60 flex items-center justify-center p-4">
       <div className="relative bg-white w-full max-w-md rounded-3xl overflow-hidden shadow-2xl">
         {/* Close button */}
         <button
           onClick={onClose}
-          className="absolute top-6 right-6 z-10 w-8 h-8 rounded-full bg-black/10 hover:bg-black/20 flex items-center justify-center transition-all"
+          className="absolute top-6 right-6 z-50 w-8 h-8 text-white rounded-full bg-black/20 hover:bg-black/20 flex items-center justify-center transition-all"
         >
-          <X className="w-4 h-4 text-gray-700" />
+          <X className="w-4 h-4 text-white font-bold" />
         </button>
 
         {/* Hero Image */}
         <div className="relative h-64 overflow-hidden">
           <img
-            src="https://i.ibb.co/TPdx2Ng/umbrella-chair-around-swimming-pool.jpg"
+            src="https://i.ibb.co/3mt044Rt/20-off.png"
             alt="Pool Resort"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-          
-          {/* Floating discount badge */}
-          <div className="absolute top-6 left-6 bg-red-500 text-white px-4 py-2 rounded-full text-sm font-bold shadow-lg">
-            20% OFF
-          </div>
         </div>
 
-        {/* Content */}
+      
         <div className="p-8">
           <div className="text-center mb-6">
             <h2 className="text-2xl font-bold text-gray-900 mb-2">
@@ -55,7 +50,7 @@ const SpecialOfferModal = ({ isOpen, onClose }) => {
               onClick={onClose}
               className="w-full bg-black text-white py-4 rounded-2xl font-medium hover:bg-gray-800 transition-colors"
             >
-              Book Now
+            <Link to={'/rooms'}>Book Now</Link>
             </button>
             <button
               onClick={onClose}

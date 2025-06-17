@@ -77,6 +77,9 @@ const SignUp = () => {
 
   return (
     <div className="min-h-screen bg-white flex items-center justify-center px-4 py-8">
+      <Helmet>
+        <title>ModernHotel | Sign Up</title>
+      </Helmet>
       <div className="flex flex-col lg:flex-row-reverse gap-10 max-w-6xl w-full">
         <div className="w-full lg:w-1/2">
           <Lottie animationData={registerLottie} loop className="w-full h-full" />

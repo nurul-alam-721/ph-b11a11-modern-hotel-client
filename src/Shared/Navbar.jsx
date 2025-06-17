@@ -51,7 +51,7 @@ const Navbar = () => {
   );
 
   return (
-    <nav className="bg-slate-50 border-gray-200 shadow-xl sticky top-0 z-100">
+    <nav className="bg-slate-50 border-gray-200 shadow-xl sticky top-0 z-1000">
       <div className="max-w-7xl mx-auto">
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center">
@@ -91,7 +91,7 @@ const Navbar = () => {
                 className="w-10 h-10 rounded-2xl object-cover border-2 border-gray-200"
               />
               <span className="text-xl font-bold text-gray-900">
-                ModernHOTEL
+                Modern<span className="text-blue-600">HOTEL</span>
               </span>
             </Link>
           </div>

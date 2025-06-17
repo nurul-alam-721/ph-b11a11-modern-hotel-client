@@ -6,6 +6,7 @@ import GoogleLogin from "../../Shared/GoogleLogin";
 import { AuthContext } from "../../Provider/AuthProvider";
 import Swal from "sweetalert2";
 import { Eye, EyeOff } from "lucide-react";
+import { Helmet } from "react-helmet";
 
 const Login = () => {
   const { loginUser, setUser } = useContext(AuthContext);
@@ -43,6 +44,9 @@ const Login = () => {
 
   return (
     <div className="hero min-h-screen bg-white">
+      <Helmet>
+        <title>ModernHOTEL | Login</title>
+      </Helmet>
       <div className="hero-content flex-col lg:flex-row-reverse gap-10 max-w-6xl w-full px-4 py-8">
         <div className="w-full lg:w-1/2">
           <Lottie animationData={loginLottie} loop className="w-full h-full" />
