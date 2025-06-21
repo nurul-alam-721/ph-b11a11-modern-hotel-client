@@ -1,7 +1,5 @@
 import React, { useContext } from "react";
 import { AuthContext } from "../../Provider/AuthProvider";
-import { Cross } from "lucide-react";
-import { FcOk } from "react-icons/fc";
 import { Link } from "react-router";
 import { Helmet } from "react-helmet";
 
@@ -11,7 +9,7 @@ const Profile = () => {
   return (
     <div className="min-h-screen bg-gray-100 py-12 px-4">
       <Helmet>
-        <title>ModernHOTEL | Profile</title>
+        <title>Profile | ModernHOTEL</title>
       </Helmet>
       <div className="max-w-2xl mx-auto">
         <div className="bg-blue-50 rounded-2xl shadow-xl overflow-hidden relative">

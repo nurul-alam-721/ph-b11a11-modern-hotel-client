@@ -65,8 +65,7 @@ const iconColors = [
 
 const HotelRules = () => {
   return (
-    <div className="relative min-h-screen py-16 px-6 md:px-16 bg-gradient-to-br from-white to-gray-50 overflow-hidden">
-      <div className="absolute top-0 left-0 w-64 h-64 bg-blue-200 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-blob"></div>
+    <div className="relative min-h-screen py-16 px-6 md:px-16 bg-white overflow-hidden">
       <div className="absolute bottom-10 right-10 w-64 h-64 bg-purple-200 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-blob animation-delay-2000"></div>
 
       
@@ -99,13 +98,13 @@ const HotelRules = () => {
               viewport={{ once: true, amount: 0.3 }}
               className="relative bg-white/70 backdrop-blur-md rounded-4xl p-1 shadow-xl hover:shadow-2xl transition-all duration-300 group cursor-pointer max-w-sm w-full"
             >
-              {/* Animated border */}
+             
               <div
                 className="absolute inset-0.5 rounded-3xl bg-gradient-to-r from-green-400 via-blue-500 to-purple-600 opacity-75 group-hover:opacity-100 blur transition-all duration-500 animate-gradientMove"
                 style={{ zIndex: 0 }}
               ></div>
 
-              {/* Card Content */}
+             
               <div className="relative rounded-[calc(2rem-2px)] bg-white p-8 flex flex-col items-center text-center h-full transform group-hover:-translate-y-1 transition-transform duration-300">
                 <motion.div
                   variants={iconVariants}

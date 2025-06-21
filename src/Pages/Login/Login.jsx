@@ -27,10 +27,10 @@ const Login = () => {
         Swal.fire({
           icon: "success",
           title: "Successfully Logged in to Your Account!",
-          timer: 1200,
+          timer: 1000,
           showConfirmButton: false,
-        });
-        navigate(location.state || "/");
+        })
+        navigate(location.state?.from || "/");
         form.reset();
       })
       .catch((error) => {
@@ -45,7 +45,7 @@ const Login = () => {
   return (
     <div className="hero min-h-screen bg-white">
       <Helmet>
-        <title>ModernHOTEL | Login</title>
+        <title>Login | ModernHOTEL</title>
       </Helmet>
       <div className="hero-content flex-col lg:flex-row-reverse gap-10 max-w-6xl w-full px-4 py-8">
         <div className="w-full lg:w-1/2">

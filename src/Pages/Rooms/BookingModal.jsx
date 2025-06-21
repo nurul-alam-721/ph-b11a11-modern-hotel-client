@@ -1,9 +1,16 @@
-// src/components/BookingModal.jsx
 import React from "react";
 import Modal from "react-modal";
 import { CalendarDays, Mail, DollarSign, Hotel } from "lucide-react";
 
 Modal.setAppElement("#root");
+
+const formatToDDMMYYYY = (date) => {
+  const d = new Date(date);
+  const day = String(d.getDate()).padStart(2, "0");
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const year = d.getFullYear();
+  return `${day}-${month}-${year}`;
+};
 
 const BookingModal = ({
   isOpen,
@@ -44,7 +51,7 @@ const BookingModal = ({
             <CalendarDays size={18} /> Date
           </span>
           <span className="text-gray-900">
-            {selectedDate.toISOString().split("T")[0]}
+            {formatToDDMMYYYY(selectedDate)}
           </span>
         </div>
 

@@ -24,7 +24,7 @@ const Home = () => {
   return (
     <div>
         <Helmet>
-            <title>ModernHOTEL | Home</title>
+            <title>Home | ModernHOTEL</title>
         </Helmet>
       <div className="relative">
         <Banner />

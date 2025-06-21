@@ -57,42 +57,42 @@ const Banner = () => {
               alt={slide.title}
               className="w-full h-full object-cover object-center"
             />
-            <div className="absolute inset-0 bg-black/60 md:bg-black/50" />
+            <div className="absolute inset-0 bg-gradient-to-br from-purple-900/70 via-black/50 to-blue-900/70 md:bg-gradient-to-r md:from-indigo-900/60 md:via-black/40 md:to-cyan-900/60" />
           </div>
         ))}
       </div>
 
       <div className="absolute inset-0 flex items-center justify-center z-20 p-4">
         <div className="text-center px-4 md:px-8 max-w-5xl">
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white mb-4 md:mb-6 leading-tight drop-shadow-lg tracking-wide">
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-gray-100 to-gray-300">
+          <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white mb-4 md:mb-6 leading-tight drop-shadow-2xl tracking-wide animate-pulse">
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-300 via-purple-300 to-pink-300">
               {slides[currentSlide].title}
             </span>
           </h1>
-          <p className="text-lg md:text-xl lg:text-2xl text-gray-200 mb-8 md:mb-12 font-light leading-relaxed drop-shadow-md max-w-3xl mx-auto">
+          <p className="text-md md:text-xl lg:text-2xl text-transparent bg-clip-text bg-gradient-to-r from-blue-200 via-white to-cyan-200 mb-8 md:mb-12 leading-relaxed drop-shadow-xl max-w-2xl mx-auto">
             {slides[currentSlide].subtitle}
           </p>
-          <button className="inline-flex items-center gap-3 bg-gradient-to-r from-indigo-800 via-blue-600 to-blue-800 text-white px-8 py-3 md:px-10 md:py-4 text-base md:text-lg font-semibold rounded-md shadow-lg hover:shadow-xl hover:from-gray-700  hover:via-blue-600 hover:to-gray-700 transition-all duration-300 transform hover:-translate-y-0.5">
+          <button className="inline-flex items-center gap-3 bg-gradient-to-r from-purple-600 via-pink-500 to-cyan-500 text-white px-8 py-3 md:px-10 md:py-4 text-base md:text-lg font-semibold rounded-full shadow-2xl hover:shadow-cyan-500/50 hover:from-cyan-600 hover:via-purple-500 hover:to-pink-600 transition-all duration-500 transform hover:-translate-y-2 hover:scale-110 animate-pulse">
             Explore Our Rooms
-            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform duration-300 animate-bounce" />
           </button>
         </div>
       </div>
 
       <button
         onClick={prevSlide}
-        className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 w-10 h-10 md:w-14 md:h-14 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-white transition-all duration-300 z-30 focus:outline-none focus:ring-2 focus:ring-white/50"
+        className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 w-10 h-10 md:w-14 md:h-14 bg-gradient-to-r from-purple-500/20 to-cyan-500/20 hover:from-purple-400/40 hover:to-cyan-400/40 rounded-full flex items-center justify-center text-white transition-all duration-300 z-30 focus:outline-none focus:ring-2 focus:ring-cyan-400/50 backdrop-blur-sm hover:scale-110 hover:rotate-12"
         aria-label="Previous slide"
       >
-        <ChevronLeft className="w-6 h-6 md:w-8 md:h-8" />
+        <ChevronLeft className="w-6 h-6 md:w-8 md:h-8 animate-pulse" />
       </button>
 
       <button
         onClick={nextSlide}
-        className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 w-10 h-10 md:w-14 md:h-14 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-white transition-all duration-300 z-30 focus:outline-none focus:ring-2 focus:ring-white/50"
+        className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 w-10 h-10 md:w-14 md:h-14 bg-gradient-to-r from-cyan-500/20 to-purple-500/20 hover:from-cyan-400/40 hover:to-purple-400/40 rounded-full flex items-center justify-center text-white transition-all duration-300 z-30 focus:outline-none focus:ring-2 focus:ring-purple-400/50 backdrop-blur-sm hover:scale-110 hover:-rotate-12"
         aria-label="Next slide"
       >
-        <ChevronRight className="w-6 h-6 md:w-8 md:h-8" />
+        <ChevronRight className="w-6 h-6 md:w-8 md:h-8 animate-pulse" />
       </button>
 
       <div className="absolute bottom-6 md:bottom-8 left-1/2 -translate-x-1/2 flex gap-3 z-30">
@@ -100,10 +100,10 @@ const Banner = () => {
           <button
             key={index}
             onClick={() => goToSlide(index)}
-            className={`w-10 h-1.5 rounded-full transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-white/50 ${
+            className={`h-1.5 rounded-full transition-all duration-500 focus:outline-none focus:ring-2 focus:ring-pink-400/50 ${
               index === currentSlide
-                ? 'bg-white w-12'
-                : 'bg-white/40 hover:bg-white/60'
+                ? 'bg-gradient-to-r from-cyan-400 to-purple-400 w-12 animate-pulse shadow-lg shadow-cyan-400/50'
+                : 'bg-gradient-to-r from-white/40 to-gray-300/40 hover:from-cyan-300/60 hover:to-purple-300/60 w-10 hover:scale-110'
             }`}
             aria-label={`Go to slide ${index + 1}`}
           />

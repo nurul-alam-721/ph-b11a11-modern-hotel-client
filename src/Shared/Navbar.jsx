@@ -1,11 +1,12 @@
 import React, { use } from "react";
-import { Link, NavLink } from "react-router";
+import { Link, NavLink, useNavigate } from "react-router";
 import { AuthContext } from "../Provider/AuthProvider";
 import hotelLogo from "./../assets/hotel-logo.jpg";
 import Swal from "sweetalert2";
 
 const Navbar = () => {
   const { user, signOutUser } = use(AuthContext);
+  const navigate = useNavigate();
   const handleSignOut = () => {
     signOutUser()
       .then(() => {
@@ -16,7 +17,7 @@ const Navbar = () => {
           showConfirmButton: false,
           timer: 1500,
         });
-        
+        navigate('/login');
       })
       .catch((error) => {
         console.log(error);
@@ -45,6 +46,11 @@ const Navbar = () => {
       <li>
         <NavLink to="/myBookings" className={linkClass}>
           My Bookings
+        </NavLink>
+      </li>
+      <li>
+        <NavLink to="/contactUs" className={linkClass}>
+          Contact Us
         </NavLink>
       </li>
     </>

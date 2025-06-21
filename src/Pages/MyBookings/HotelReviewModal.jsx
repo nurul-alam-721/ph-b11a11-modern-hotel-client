@@ -24,35 +24,35 @@ const HotelReviewModal = ({
   }, [isOpen]);
 
   const handlePostReview = () => {
-    if (!rating || !comment.trim()) {
-      return Swal.fire("Incomplete", "Rating and comment required.", "warning");
-    }
+  if (!rating) {
+    return Swal.fire("Incomplete", "Rating required.", "warning");
+  }
 
-    setIsSubmittingReview(true);
+  setIsSubmittingReview(true);
 
-    const reviewData = {
-      user: user.displayName,
-      rating,
-      comment,
-      timestamp: new Date().toISOString(), // consistent date format
-    };
-
-    axios
-      .post(`http://localhost:3000/rooms/${booking.roomId}/reviews`, reviewData)
-      .then((res) => {
-        if (res.data.modifiedCount) {
-          Swal.fire("Thank you!", "Review posted.", "success");
-          if (typeof onReviewSuccess === "function") onReviewSuccess();
-          onRequestClose();
-        } else {
-          Swal.fire("Oops", "Review could not be posted.", "error");
-        }
-      })
-      .catch(() => {
-        Swal.fire("Error", "Please try again later.", "error");
-      })
-      .finally(() => setIsSubmittingReview(false));
+  const reviewData = {
+    user: user.displayName,
+    rating,
+    comment,
+    timestamp: new Date().toISOString(),
   };
+
+  axios
+    .post(`http://localhost:3000/rooms/${booking.roomId}/reviews`, reviewData)
+    .then((res) => {
+      if (res.data?.modifiedCount > 0) {
+        Swal.fire("Thank you!", "Review posted.", "success");
+        if (typeof onReviewSuccess === "function") onReviewSuccess();
+        onRequestClose();
+      } else {
+        Swal.fire("Oops", "Review could not be posted.", "error");
+      }
+    })
+    .catch(() => {
+      Swal.fire("Error", "Please try again later.", "error");
+    })
+    .finally(() => setIsSubmittingReview(false));
+};
 
   return (
     <Modal

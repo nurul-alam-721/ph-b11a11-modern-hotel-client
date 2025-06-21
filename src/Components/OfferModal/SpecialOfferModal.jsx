@@ -6,9 +6,8 @@ const SpecialOfferModal = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-1000 pt-16 bg-black/60 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-1000 pt-20 bg-black/60 flex items-center justify-center p-4">
       <div className="relative bg-white w-full max-w-md rounded-3xl overflow-hidden shadow-2xl">
-        {/* Close button */}
         <button
           onClick={onClose}
           className="absolute top-6 right-6 z-50 w-8 h-8 text-white rounded-full bg-black/20 hover:bg-black/20 flex items-center justify-center transition-all"
@@ -16,7 +15,6 @@ const SpecialOfferModal = ({ isOpen, onClose }) => {
           <X className="w-4 h-4 text-white font-bold" />
         </button>
 
-        {/* Hero Image */}
         <div className="relative h-64 overflow-hidden">
           <img
             src="https://i.ibb.co/3mt044Rt/20-off.png"

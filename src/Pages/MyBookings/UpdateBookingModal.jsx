@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Calendar, X, Clock, MapPin } from "lucide-react";
 import Swal from "sweetalert2";
+import axios from "axios"; 
 
 const UpdateBookingModal = ({
   isOpen,
@@ -11,14 +12,23 @@ const UpdateBookingModal = ({
   const [newDate, setNewDate] = useState("");
   const [isUpdating, setIsUpdating] = useState(false);
 
-  useEffect(() => {
-    const date = booking?.date ? new Date(booking.date) : new Date();
-    setNewDate(date.toISOString().split("T")[0]);
-  }, [booking]);
+  const formatToDDMMYYYY = (date) => {
+    const d = new Date(date);
+    const day = String(d.getDate()).padStart(2, '0');
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const year = d.getFullYear();
+    return `${day}-${month}-${year}`;
+  };
 
-  const formatDate = (dateStr) => {
+  const parseDDMMYYYY = (dateStr) => {
+    const [day, month, year] = dateStr.split('-').map(Number);
+    return new Date(year, month - 1, day);
+  };
+
+  const formatDateDisplay = (dateStr) => {
     if (!dateStr) return "N/A";
-    return new Date(dateStr).toLocaleDateString("en-US", {
+    const date = parseDDMMYYYY(dateStr);
+    return date.toLocaleDateString("en-US", {
       weekday: "long",
       year: "numeric",
       month: "long",
@@ -26,13 +36,24 @@ const UpdateBookingModal = ({
     });
   };
 
-  const handleUpdateDate = () => {
+  useEffect(() => {
+    if (booking?.date) {
+      setNewDate(booking.date);
+    }
+  }, [booking]);
+
+  const handleUpdateDate = async () => { 
     if (!newDate) return;
 
     setIsUpdating(true);
 
-    new Promise((resolve) => setTimeout(resolve, 1000))
-      .then(() => {
+    try {
+      
+      const response = await axios.patch(`http://localhost:3000/bookings/${booking._id}`, {
+        newDate: newDate,
+      });
+
+      if (response.data.modifiedCount > 0 || response.data.acknowledged === true) { 
         Swal.fire({
           icon: "success",
           title: "Booking date updated!",
@@ -41,27 +62,43 @@ const UpdateBookingModal = ({
         });
         onUpdateSuccess?.(booking._id, newDate);
         onRequestClose();
-      })
-      .catch((error) => {
+      } else {
         Swal.fire({
-          icon: "error",
-          title: "Update Failed",
-          text: error.message || "Something went wrong.",
+          icon: "info",
+          title: "No changes made",
+          text: "The booking date might already be the selected date.",
         });
-      })
-      .finally(() => {
-        setIsUpdating(false);
+      }
+    } catch (error) {
+      console.error("Error updating booking:", error);
+      Swal.fire({
+        icon: "error",
+        title: "Update Failed",
+        text: error.response?.data?.message || "Something went wrong while updating the booking.",
       });
+    } finally {
+      setIsUpdating(false);
+    }
   };
 
-  const getToday = () => new Date().toISOString().split("T")[0];
+  const getToday = () => {
+    const today = new Date();
+    return formatToDDMMYYYY(today);
+  };
+
+  const handleDateChange = (e) => {
+    const isoDate = e.target.value;
+    if (isoDate) {
+      const formattedDate = formatToDDMMYYYY(isoDate);
+      setNewDate(formattedDate);
+    }
+  };
 
   if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-2xl shadow-lg w-full max-w-lg transition-all">
-        {/* Header */}
         <div className="flex justify-between items-center p-6 border-b">
           <div className="flex items-center gap-2">
             <div className="bg-blue-50 p-2 rounded-lg">
@@ -89,7 +126,7 @@ const UpdateBookingModal = ({
               <Clock className="w-4 h-4 mr-2 text-gray-400" />
               Current Date:{" "}
               <span className="ml-1 font-medium">
-                {formatDate(booking?.date)}
+                {formatDateDisplay(booking?.date)}
               </span>
             </div>
           </div>
@@ -105,18 +142,17 @@ const UpdateBookingModal = ({
               <input
                 id="new-date"
                 type="date"
-                value={newDate}
-                onChange={(e) => setNewDate(e.target.value)}
+                value={newDate ? parseDDMMYYYY(newDate).toISOString().split('T')[0] : ''}
+                onChange={handleDateChange}
                 min={getToday()}
                 className="w-full bg-white text-gray-900 placeholder-gray-400 px-4 py-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-300 focus:outline-none"
               />
-
               <Calendar className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
             </div>
             {newDate && (
               <p className="text-sm text-gray-600 mt-2">
                 New Booking Date:{" "}
-                <span className="font-medium">{formatDate(newDate)}</span>
+                <span className="font-medium">{formatDateDisplay(newDate)}</span>
               </p>
             )}
           </div>

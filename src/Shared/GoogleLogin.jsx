@@ -18,7 +18,7 @@ const GoogleLogin = () => {
           timer: 1200,
           showConfirmButton: false,
         });
-        navigate(location.state || "/");
+        navigate(location.state?.from || "/");
       })
       .catch((error) => {
         console.log(error);

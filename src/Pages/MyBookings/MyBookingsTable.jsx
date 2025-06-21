@@ -1,37 +1,55 @@
+// MyBookingsTable.jsx
 import React, { useMemo, useState } from "react";
-import {
-  useReactTable,
-  getCoreRowModel,
-  flexRender,
-} from "@tanstack/react-table";
+import { useReactTable, getCoreRowModel, flexRender } from "@tanstack/react-table";
 import Swal from "sweetalert2";
 import { FaCalendarAlt, FaStar, FaTimes } from "react-icons/fa";
 import { Helmet } from "react-helmet";
 import UpdateBookingModal from "./UpdateBookingModal";
 import HotelReviewModal from "./HotelReviewModal";
 import axios from "axios";
+import { useNavigate } from "react-router";
 
-const MyBookingsTable = ({ bookingsData }) => {
-  const [bookings, setBookings] = useState(bookingsData || []);
+const MyBookingsTable = ({ bookingsData, setBookings, isLoading }) => {
   const [modalType, setModalType] = useState(null);
   const [selectedBooking, setSelectedBooking] = useState(null);
+  const navigate = useNavigate();
 
-  const handleCancel = (id, bookingDate) => {
+  const parseDDMMYYYY = (dateString) => {
+    const [day, month, year] = dateString.split('-').map(Number);
+    return new Date(year, month - 1, day);
+  };
+
+  const formatToDDMMYYYY = (date) => {
+    const d = new Date(date);
+    const day = String(d.getDate()).padStart(2, "0");
+    const month = String(d.getMonth() + 1).padStart(2, "0");
+    const year = d.getFullYear();
+    return `${day}-${month}-${year}`;
+  };
+
+  const canCancelBooking = (bookingDate) => {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
-
-    const [year, month, day] = bookingDate.split("-").map(Number);
-    const booking = new Date(year, month - 1, day);
+    const booking = parseDDMMYYYY(bookingDate);
     booking.setHours(0, 0, 0, 0);
-
     const diffTime = booking.getTime() - today.getTime();
-    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    return diffDays > 1;
+  };
 
-    if (diffDays <= 1) {
+  const handleCancel = (id, bookingDate) => {
+    if (!canCancelBooking(bookingDate)) {
       Swal.fire({
-        icon: "warning",
+        icon: "error",
         title: "Cancellation Not Allowed",
-        text: "You can only cancel at least 1 day before the booked date.",
+        html: `
+          <div style="text-align:left">
+            You can only cancel bookings <b>at least 1 full day before</b> the booked date.<br/><br/>
+            <b>Today:</b> <span style="font-weight:600">${formatToDDMMYYYY(new Date())}</span><br/>
+            <b>Booking Date:</b> <span style="font-weight:600">${bookingDate}</span>
+          </div>
+        `,
+        confirmButtonColor: "#3085d6",
       });
       return;
     }
@@ -42,14 +60,31 @@ const MyBookingsTable = ({ bookingsData }) => {
       icon: "warning",
       showCancelButton: true,
       confirmButtonText: "Yes, cancel it!",
+      cancelButtonText: "No, keep it",
+      confirmButtonColor: "#d33",
+      cancelButtonColor: "#3085d6",
     }).then((result) => {
       if (result.isConfirmed) {
-        axios.delete(`http://localhost:3000/bookings/${id}`).then((res) => {
-          if (res.data.deletedCount) {
-            setBookings((prev) => prev.filter((b) => b._id !== id));
-            Swal.fire("Cancelled!", "Your booking was cancelled.", "success");
-          }
-        });
+        axios.delete(`http://localhost:3000/bookings/${id}`)
+          .then((res) => {
+            if (res.data.deletedCount) {
+              setBookings((prev) => prev.filter((b) => b._id !== id));
+              Swal.fire({
+                title: "Cancelled!",
+                text: "Your booking was cancelled.",
+                icon: "success",
+                confirmButtonColor: "#3085d6",
+              });
+            }
+          })
+          .catch(() => {
+            Swal.fire({
+              icon: "error",
+              title: "Error",
+              text: "Failed to cancel booking. Please try again.",
+              confirmButtonColor: "#3085d6",
+            });
+          });
       }
     });
   };
@@ -89,7 +124,7 @@ const MyBookingsTable = ({ bookingsData }) => {
       {
         header: "Price",
         accessorKey: "price",
-        cell: (info) => `$${info.getValue()}`,
+        cell: (info) => `BDT ${info.getValue()}`,
       },
       {
         header: "Actions",
@@ -125,7 +160,7 @@ const MyBookingsTable = ({ bookingsData }) => {
   );
 
   const table = useReactTable({
-    data: bookings,
+    data: bookingsData,
     columns,
     getCoreRowModel: getCoreRowModel(),
   });
@@ -139,7 +174,11 @@ const MyBookingsTable = ({ bookingsData }) => {
         My Bookings
       </h1>
 
-      {bookings.length === 0 ? (
+      {isLoading ? (
+        <div className="text-black text-xl font-semibold my-16 text-center">
+          Loading Your Bookings...
+        </div>
+      ) : bookingsData.length === 0 ? (
         <p className="text-center max-w-xl mx-auto text-gray-800 text-xl border border-slate-300 px-12 py-12 rounded-4xl">
           You have no bookings yet.
         </p>
@@ -160,25 +199,27 @@ const MyBookingsTable = ({ bookingsData }) => {
                 </tr>
               ))}
             </thead>
-            <tbody>
-              {table.getRowModel().rows.map((row, i) => (
-                <tr
-                  key={row.id}
-                  className={`${
-                    i % 2 === 0 ? "bg-gray-50" : "bg-gray-100"
-                  } hover:bg-indigo-50`}
-                >
-                  {row.getVisibleCells().map((cell) => (
-                    <td key={cell.id} className="p-4 text-gray-800">
-                      {flexRender(
-                        cell.column.columnDef.cell,
-                        cell.getContext()
-                      )}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
+           <tbody>
+  {table.getRowModel().rows.map((row, i) => {
+    const booking = row.original;
+    return (
+      <tr
+        key={row.id}
+        onClick={() => navigate(`/roomDetails/${booking.roomId}`)}
+        className={`cursor-pointer ${
+          i % 2 === 0 ? "bg-gray-50" : "bg-gray-100"
+        } hover:bg-indigo-50 transition`}
+      >
+        {row.getVisibleCells().map((cell) => (
+          <td key={cell.id} className="p-4 text-gray-800 font-semibold">
+            {flexRender(cell.column.columnDef.cell, cell.getContext())}
+          </td>
+        ))}
+      </tr>
+    );
+  })}
+</tbody>
+
           </table>
         </div>
       )}

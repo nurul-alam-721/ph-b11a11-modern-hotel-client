@@ -4,90 +4,118 @@ import { FaFacebookF, FaTwitter, FaInstagram } from "react-icons/fa";
 
 const Footer = () => {
   return (
-    <footer className="bg-slate-100 shadow-xl">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          
-          <div className="flex space-x-4 items-center">
-            <img 
-              src={hotelLogo} 
-              className="w-16 h-16 rounded-xl object-cover border border-gray-200" 
-              alt="Hotel Logo" 
+    <footer className="bg-gray-50 shadow-inner">
+      <div className="max-w-7xl mx-auto px-6 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 justify-between gap-10  md:gap-20 lg:gap-40 items-center">
+          <div className="flex items-center space-x-5">
+            <img
+              src={hotelLogo}
+              alt="Hotel Logo"
+              className="w-20 h-20 rounded-2xl object-cover border border-gray-300 shadow-sm"
             />
             <div>
-              <h2 className="text-xl font-bold text-gray-900 mb-2">ModernHOTEL</h2>
-              <p className="text-gray-600 text-sm leading-relaxed">
-                Providing exceptional hospitality and premium accommodations since 1992
+              <h2 className="text-2xl font-extrabold text-gray-900 mb-3">
+                Modern<span className="text-blue-600">HOTEL</span>
+              </h2>
+              <p className="text-gray-600 leading-relaxed max-w-xs">
+                Providing exceptional hospitality and premium accommodations
+                since 1992.
               </p>
             </div>
           </div>
 
           <div>
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">Quick Links</h3>
-            <div className="space-y-2">
-              <a href="/rooms" className="block text-gray-600 hover:text-gray-900 text-sm transition-colors">
+            <h3 className="text-xl font-semibold text-gray-900 mb-5">
+              Quick Links
+            </h3>
+            <nav className="flex flex-col space-y-3 text-gray-700 text-sm font-medium">
+              <a
+                href="/rooms"
+                className="hover:text-blue-600 transition-colors duration-200"
+              >
                 Our Rooms
               </a>
-              <a href="/about" className="block text-gray-600 hover:text-gray-900 text-sm transition-colors">
+              <a
+                href="/about"
+                className="hover:text-blue-600 transition-colors duration-200"
+              >
                 About Us
               </a>
-              <a href="/contact" className="block text-gray-600 hover:text-gray-900 text-sm transition-colors">
-                Contact
+              <a
+                href="/contactUs"
+                className="hover:text-blue-600 transition-colors duration-200"
+              >
+                Contact Us
               </a>
-              <a href="/booking" className="block text-gray-600 hover:text-gray-900 text-sm transition-colors">
-                Book Now
-              </a>
-            </div>
+            </nav>
           </div>
 
           <div>
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">Contact Info</h3>
-            <div className="space-y-2 mb-6">
-              <p className="text-gray-600 text-sm">123 Oceanview Boulevard</p>
-              <p className="text-gray-600 text-sm">Miami, FL 33101</p>
-              <p className="text-gray-600 text-sm">Phone: (123) 456-7890</p>
-              <p className="text-gray-600 text-sm">Email: info@modernhotel.com</p>
-            </div>
-            
+            <h3 className="text-xl font-semibold text-gray-900 mb-5">
+              Contact Info
+            </h3>
+            <address className="not-italic space-y-1 mb-7 text-gray-600 text-sm">
+              <p>Modern Hotel Headquarters</p>
+              <p>123 Luxury Ave, Dhaka, Bangladesh</p>
+              <p>
+                <strong>Email:</strong> support@modernhotel.com
+              </p>
+              <p>
+                <strong>Phone:</strong> +880 1234 567890
+              </p>
+              <p>
+                <strong>Hours:</strong> Mon - Fri, 9:00 AM - 6:00 PM
+              </p>
+            </address>
+
             <div className="flex space-x-4">
-              <a 
-                href="https://facebook.com" 
-                aria-label="Facebook"
-                className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center text-gray-600 hover:bg-gray-900 hover:text-white transition-all"
-              >
-                <FaFacebookF className="w-4 h-4" />
-              </a>
-              <a 
-                href="https://twitter.com" 
-                aria-label="Twitter"
-                className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center text-gray-600 hover:bg-gray-900 hover:text-white transition-all"
-              >
-                <FaTwitter className="w-4 h-4" />
-              </a>
-              <a 
-                href="https://instagram.com" 
-                aria-label="Instagram"
-                className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center text-gray-600 hover:bg-gray-900 hover:text-white transition-all"
-              >
-                <FaInstagram className="w-4 h-4" />
-              </a>
+              {[
+                {
+                  href: "https://facebook.com",
+                  label: "Facebook",
+                  icon: <FaFacebookF className="w-5 h-5" />,
+                },
+                {
+                  href: "https://twitter.com",
+                  label: "Twitter",
+                  icon: <FaTwitter className="w-5 h-5" />,
+                },
+                {
+                  href: "https://instagram.com",
+                  label: "Instagram",
+                  icon: <FaInstagram className="w-5 h-5" />,
+                },
+              ].map(({ href, label, icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  aria-label={label}
+                  className="w-11 h-11 bg-white border border-gray-300 rounded-lg flex items-center justify-center text-gray-700 hover:bg-blue-600 hover:text-white transition-colors duration-300 shadow-sm"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {icon}
+                </a>
+              ))}
             </div>
           </div>
         </div>
-        
-        <div className="border-t border-gray-200 mt-12 pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            <p className="text-gray-600 text-sm">
-              © 2025 ModernHOTEL. All rights reserved.
-            </p>
-            <div className="flex space-x-6 text-sm">
-              <a href="/privacy" className="text-gray-600 hover:text-gray-900 transition-colors">
-                Privacy Policy
-              </a>
-              <a href="/terms" className="text-gray-600 hover:text-gray-900 transition-colors">
-                Terms of Service
-              </a>
-            </div>
+
+        <div className="border-t border-gray-200 mt-16 pt-8 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0 text-gray-500 text-sm">
+          <p>© 2025 ModernHOTEL. All rights reserved.</p>
+          <div className="flex space-x-8">
+            <a
+              href="/privacy"
+              className="hover:text-blue-600 transition-colors duration-200"
+            >
+              Privacy Policy
+            </a>
+            <a
+              href="/terms"
+              className="hover:text-blue-600 transition-colors duration-200"
+            >
+              Terms of Service
+            </a>
           </div>
         </div>
       </div>
