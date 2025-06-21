@@ -26,7 +26,6 @@ const Banner = () => {
     const interval = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % slides.length);
     }, 5000);
-
     return () => clearInterval(interval);
   }, []);
 
@@ -43,13 +42,13 @@ const Banner = () => {
   };
 
   return (
-    <section className="relative w-full h-screen overflow-hidden bg-gray-900">
+    <section className="relative w-full my-8 max-h-screen overflow-hidden bg-gray-900">
       <div className="relative w-full h-full">
         {slides.map((slide, index) => (
           <div
             key={index}
             className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out ${
-              index === currentSlide ? 'opacity-100' : 'opacity-0'
+              index === currentSlide ? "opacity-100" : "opacity-0"
             }`}
           >
             <img
@@ -64,17 +63,15 @@ const Banner = () => {
 
       <div className="absolute inset-0 flex items-center justify-center z-20 p-4">
         <div className="text-center px-4 md:px-8 max-w-5xl">
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white mb-4 md:mb-6 leading-tight drop-shadow-2xl tracking-wide animate-pulse">
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-300 via-purple-300 to-pink-300">
-              {slides[currentSlide].title}
-            </span>
+          <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white mb-4 md:mb-6 leading-tight tracking-wide bg-clip-text text-transparent bg-gradient-to-r from-purple-300 via-pink-300 to-cyan-300 transition-opacity duration-700 opacity-100 animate-[pulse_1.8s_ease-in-out_infinite]">
+            {slides[currentSlide].title}
           </h1>
-          <p className="text-md md:text-xl lg:text-2xl text-transparent bg-clip-text bg-gradient-to-r from-blue-200 via-white to-cyan-200 mb-8 md:mb-12 leading-relaxed drop-shadow-xl max-w-2xl mx-auto">
+          <p className="text-md md:text-xl lg:text-2xl mb-8 md:mb-12 leading-relaxed max-w-2xl mx-auto text-transparent bg-clip-text bg-gradient-to-r from-blue-200 via-white to-cyan-200 transition-opacity duration-700 opacity-100 animate-[fadeIn_1.2s_ease-in-out]">
             {slides[currentSlide].subtitle}
           </p>
-          <button className="inline-flex items-center gap-3 bg-gradient-to-r from-purple-600 via-pink-500 to-cyan-500 text-white px-8 py-3 md:px-10 md:py-4 text-base md:text-lg font-semibold rounded-full shadow-2xl hover:shadow-cyan-500/50 hover:from-cyan-600 hover:via-purple-500 hover:to-pink-600 transition-all duration-500 transform hover:-translate-y-2 hover:scale-110 animate-pulse">
+          <button className="inline-flex items-center gap-3 bg-gradient-to-r from-purple-600 via-pink-500 to-cyan-500 text-white px-8 py-3 md:px-10 md:py-4 text-base md:text-lg font-semibold rounded-full shadow-2xl hover:shadow-cyan-500/50 hover:from-cyan-600 hover:via-purple-500 hover:to-pink-600 transition-all duration-500 transform hover:-translate-y-2 hover:scale-110">
             Explore Our Rooms
-            <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform duration-300 animate-bounce" />
+            <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform duration-300" />
           </button>
         </div>
       </div>
@@ -102,8 +99,8 @@ const Banner = () => {
             onClick={() => goToSlide(index)}
             className={`h-1.5 rounded-full transition-all duration-500 focus:outline-none focus:ring-2 focus:ring-pink-400/50 ${
               index === currentSlide
-                ? 'bg-gradient-to-r from-cyan-400 to-purple-400 w-12 animate-pulse shadow-lg shadow-cyan-400/50'
-                : 'bg-gradient-to-r from-white/40 to-gray-300/40 hover:from-cyan-300/60 hover:to-purple-300/60 w-10 hover:scale-110'
+                ? "bg-gradient-to-r from-cyan-400 to-purple-400 w-12 animate-pulse shadow-lg shadow-cyan-400/50"
+                : "bg-gradient-to-r from-white/40 to-gray-300/40 hover:from-cyan-300/60 hover:to-purple-300/60 w-10 hover:scale-110"
             }`}
             aria-label={`Go to slide ${index + 1}`}
           />

@@ -19,7 +19,7 @@ const SpecialOfferModal = ({ isOpen, onClose }) => {
           <img
             src="https://i.ibb.co/3mt044Rt/20-off.png"
             alt="Pool Resort"
-            className="w-full h-full object-cover"
+            className="w-full h-full  object-cover"
           />
         </div>
 
