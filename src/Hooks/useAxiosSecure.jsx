@@ -33,7 +33,6 @@ const useAxiosSecure = () => {
                 timer: 1500,
               });
             })
-            .catch(console.error);
         }
         return Promise.reject(error);
       }

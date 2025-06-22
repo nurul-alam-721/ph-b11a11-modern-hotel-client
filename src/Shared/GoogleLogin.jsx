@@ -4,14 +4,14 @@ import { useLocation, useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
 
 const GoogleLogin = () => {
-  const { googleLogin } = useContext(AuthContext);
+  const { googleLogin, setUser } = useContext(AuthContext);
   const navigate = useNavigate();
   const location = useLocation();
 
   const handleGoogleLogin = () => {
     googleLogin()
       .then((result) => {
-        console.log(result.user);
+        setUser(result.user);
         Swal.fire({
           icon: "success",
           title: "Successfully Logged in to Your Account!",
@@ -21,7 +21,6 @@ const GoogleLogin = () => {
         navigate(location.state?.from || "/");
       })
       .catch((error) => {
-        console.log(error);
         Swal.fire({
           icon: "error",
           title: "Google Login Failed",

@@ -7,14 +7,9 @@ const useMyBookingsApi = () => {
   const { user } = useContext(AuthContext);
 
   const getMyBookings = async () => {
-    try {
-      const response = await axiosSecure.get(`/bookings?email=${user.email}`);
-      return response.data;
-    } catch (error) {
-      console.error("Error fetching bookings:", error);
-      throw error;
+  const data = await axiosSecure.get(`/bookings?email=${user.email}`);
+      return data;
     }
-  };
 
   return getMyBookings;
 };

@@ -5,14 +5,11 @@ import { motion } from "framer-motion";
 import { Fade } from "react-awesome-reveal";
 import { Helmet } from "react-helmet";
 
-
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: {
-      staggerChildren: 0.15,
-    },
+    transition: { staggerChildren: 0.15 },
   },
 };
 
@@ -21,15 +18,19 @@ const Rooms = () => {
   const [rooms, setRooms] = useState(initialRooms);
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const handleFilter = async () => {
     try {
+      setLoading(true);
       const query = `?minPrice=${minPrice}&maxPrice=${maxPrice}`;
       const res = await fetch(`http://localhost:3000/rooms${query}`);
       const data = await res.json();
       setRooms(data);
     } catch (error) {
       console.error("Error fetching filtered rooms:", error);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -43,7 +44,6 @@ const Rooms = () => {
         Total Rooms: {rooms.length}
       </h3>
 
-     
       <div className="flex flex-col md:flex-row justify-center items-center gap-4 mb-6">
         <input
           type="number"
@@ -67,7 +67,11 @@ const Rooms = () => {
         </button>
       </div>
 
-      {rooms.length > 0 ? (
+      {loading ? (
+        <div className="flex justify-center items-center h-40">
+          <span className="loading loading-spinner text-primary w-16 h-16"></span>
+        </div>
+      ) : rooms.length > 0 ? (
         <motion.div
           className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
           variants={containerVariants}
@@ -75,12 +79,7 @@ const Rooms = () => {
           animate="visible"
         >
           {rooms.map((room) => (
-            <Fade
-              key={room._id}
-              triggerOnce
-              cascade
-              damping={0.25}
-            >
+            <Fade key={room._id} triggerOnce cascade damping={0.25}>
               <RoomsCard room={room} />
             </Fade>
           ))}
