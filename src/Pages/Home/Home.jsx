@@ -7,9 +7,9 @@ import HotelMap from '../../Components/HotelMap/HotelMap';
 import { Helmet } from 'react-helmet';
 import WhyChooseUs from '../../Components/WhyChooseUs/WhyChooseUs';
 
-const TopRoomsPromise = fetch('http://localhost:3000/rooms/top-rooms').then(res => res.json());
+const TopRoomsPromise = fetch('https://modern-hotel-server-seven.vercel.app/rooms/top-rooms').then(res => res.json());
 
-const roomPromise = fetch('http://localhost:3000/rooms').then(res=>res.json());
+const roomPromise = fetch('https://modern-hotel-server-seven.vercel.app/rooms').then(res=>res.json());
 
 const Home = () => {
   const [showOffer, setShowOffer] = useState(false);
