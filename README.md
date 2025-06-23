@@ -1,11 +1,11 @@
-# 🌍 ModernHotel - Hotel Booking Platform
+# ModernHotel - Hotel Booking Platform
 
 ## Live Website
-[Visit ModernHotel Live](https://your-deployed-site.vercel.app)
+[Visit ModernHotel Live](https://modern-hotel-server-seven.vercel.app/)
 
-## 📁 Repositories
-- [Client Repository](https://github.com/your-username/hotel-booking-client)
-- [Server Repository](https://github.com/your-username/hotel-booking-server)
+## Repositories
+- [Client Repository](https://github.com/Programming-Hero-Web-Course4/b11a11-client-side-nurul-alam-721)
+- [Server Repository](https://github.com/Programming-Hero-Web-Course4/b11a11-server-side-nurul-alam-721)
 
 ---
 

@@ -38,7 +38,7 @@ const HotelReviewModal = ({
   };
 
   axios
-    .post(`http://localhost:3000/rooms/${booking.roomId}/reviews`, reviewData)
+    .post(`https://modern-hotel-server-seven.vercel.app/rooms/${booking.roomId}/reviews`, reviewData)
     .then((res) => {
       if (res.data?.modifiedCount > 0) {
         Swal.fire("Thank you!", "Review posted.", "success");
