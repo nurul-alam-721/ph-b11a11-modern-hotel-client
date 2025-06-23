@@ -32,7 +32,7 @@ export const router = createBrowserRouter([
       {
         path: "rooms",
         loader: () =>
-          fetch("https://modern-hotel-server-seven.vercel.app/rooms").then((res) => res.json()),
+          fetch("http://localhost:3000/rooms").then((res) => res.json()),
         element: <Rooms />,
       },
       {
@@ -66,7 +66,7 @@ export const router = createBrowserRouter([
       {
         path: "roomDetails/:id",
         loader: ({ params }) =>
-          fetch(`https://modern-hotel-server-seven.vercel.app/rooms/${params.id}`).then((res) =>
+          fetch(`http://localhost:3000/rooms/${params.id}`).then((res) =>
             res.json()
           ),
         element: (

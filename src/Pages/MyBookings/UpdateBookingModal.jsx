@@ -49,7 +49,7 @@ const UpdateBookingModal = ({
 
     try {
       
-      const response = await axios.patch(`https://modern-hotel-server-seven.vercel.app/bookings/${booking._id}`, {
+      const response = await axios.patch(`http://localhost:3000/bookings/${booking._id}`, {
         newDate: newDate,
       });
 

@@ -65,7 +65,7 @@ const MyBookingsTable = ({ bookingsData, setBookings, isLoading }) => {
       cancelButtonColor: "#3085d6",
     }).then((result) => {
       if (result.isConfirmed) {
-        axios.delete(`https://modern-hotel-server-seven.vercel.app/bookings/${id}`)
+        axios.delete(`http://localhost:3000/bookings/${id}`)
           .then((res) => {
             if (res.data.deletedCount) {
               setBookings((prev) => prev.filter((b) => b._id !== id));
@@ -100,64 +100,79 @@ const MyBookingsTable = ({ bookingsData, setBookings, isLoading }) => {
     );
   };
 
-  const columns = useMemo(
-    () => [
-      {
-        header: "Image",
-        accessorKey: "image",
-        cell: (info) => (
-          <img
-            src={info.getValue()}
-            alt="hotel"
-            className="w-20 h-14 object-cover rounded"
-          />
-        ),
+ const columns = useMemo(
+  () => [
+    {
+      header: "Image",
+      accessorKey: "image",
+      cell: (info) => (
+        <img
+          src={info.getValue()}
+          alt="hotel"
+          className="w-20 h-14 object-cover rounded"
+        />
+      ),
+    },
+    {
+      header: "Hotel Name",
+      accessorKey: "name",
+      cell: ({ row }) => {
+        const booking = row.original;
+        return (
+          <span
+            onClick={(e) => {
+              e.stopPropagation(); // Prevent row click
+              navigate(`/roomDetails/${booking.roomId}`);
+            }}
+            className="text-indigo-600 font-semibold hover:underline hover:text-indigo-800 transition duration-300 cursor-pointer"
+          >
+            {booking.name}
+          </span>
+        );
       },
-      {
-        header: "Hotel Name",
-        accessorKey: "name",
+    },
+    {
+      header: "Date",
+      accessorKey: "date",
+    },
+    {
+      header: "Price",
+      accessorKey: "price",
+      cell: (info) => `BDT ${info.getValue()}`,
+    },
+    {
+      header: "Actions",
+      accessorKey: "actions",
+      cell: ({ row }) => {
+        const booking = row.original;
+        return (
+          <div className="flex flex-col md:flex-row gap-1 whitespace-nowrap items-center">
+            <button
+              onClick={() => handleModal("update", booking)}
+              className="bg-green-600 hover:bg-blue-700 text-white text-xs px-3 py-1 rounded flex items-center gap-1"
+            >
+              <FaCalendarAlt /> Update
+            </button>
+            <button
+              onClick={() => handleModal("review", booking)}
+              className="bg-purple-600 hover:bg-purple-700 text-white text-xs px-3 py-1 rounded flex items-center gap-1"
+            >
+              <FaStar className="text-yellow-300" /> Review
+            </button>
+            <button
+              onClick={() => handleCancel(booking._id, booking.date)}
+              className="bg-red-600 hover:bg-red-700 text-white text-xs px-3 py-1 rounded flex items-center gap-1"
+            >
+              <FaTimes /> Cancel
+            </button>
+          </div>
+        );
       },
-      {
-        header: "Date",
-        accessorKey: "date",
-      },
-      {
-        header: "Price",
-        accessorKey: "price",
-        cell: (info) => `BDT ${info.getValue()}`,
-      },
-      {
-        header: "Actions",
-        accessorKey: "actions",
-        cell: ({ row }) => {
-          const booking = row.original;
-          return (
-            <div className="flex flex-col md:flex-row gap-1 whitespace-nowrap items-center">
-              <button
-                onClick={() => handleModal("update", booking)}
-                className="bg-green-600 hover:bg-blue-700 text-white text-xs px-3 py-1 rounded flex items-center gap-1"
-              >
-                <FaCalendarAlt /> Update
-              </button>
-              <button
-                onClick={() => handleModal("review", booking)}
-                className="bg-purple-600 hover:bg-purple-700 text-white text-xs px-3 py-1 rounded flex items-center gap-1"
-              >
-                <FaStar className="text-yellow-300" /> Review
-              </button>
-              <button
-                onClick={() => handleCancel(booking._id, booking.date)}
-                className="bg-red-600 hover:bg-red-700 text-white text-xs px-3 py-1 rounded flex items-center gap-1"
-              >
-                <FaTimes /> Cancel
-              </button>
-            </div>
-          );
-        },
-      },
-    ],
-    []
-  );
+    },
+  ],
+  []
+);
+
 
   const table = useReactTable({
     data: bookingsData,

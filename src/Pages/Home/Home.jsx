@@ -7,9 +7,8 @@ import HotelMap from '../../Components/HotelMap/HotelMap';
 import { Helmet } from 'react-helmet';
 import WhyChooseUs from '../../Components/WhyChooseUs/WhyChooseUs';
 
-const TopRoomsPromise = fetch('https://modern-hotel-server-seven.vercel.app/rooms/top-rooms').then(res => res.json());
-
-const roomPromise = fetch('https://modern-hotel-server-seven.vercel.app/rooms').then(res=>res.json());
+const TopRoomsPromise = fetch('http://localhost:3000/rooms/top-rooms').then(res => res.json());
+const roomPromise = fetch('http://localhost:3000/rooms').then(res => res.json());
 
 const Home = () => {
   const [showOffer, setShowOffer] = useState(false);
@@ -23,23 +22,23 @@ const Home = () => {
 
   return (
     <div>
-        <Helmet>
-            <title>Home | ModernHOTEL</title>
-        </Helmet>
+      <Helmet>
+        <title>Home | ModernHOTEL</title>
+      </Helmet>
+
       <div className="relative">
         <Banner />
         <SpecialOfferModal isOpen={showOffer} onClose={() => setShowOffer(false)} />
       </div>
 
-      
-        <HotelMap roomPromise={roomPromise} />
+      <HotelMap roomPromise={roomPromise} />
 
       <Suspense fallback={<span className="loading loading-infinity loading-xl"></span>}>
         <TopRooms TopRoomsPromise={TopRoomsPromise} />
       </Suspense>
 
-      <HotelRules></HotelRules>
-      <WhyChooseUs></WhyChooseUs>
+      <HotelRules />
+      <WhyChooseUs />
     </div>
   );
 };
