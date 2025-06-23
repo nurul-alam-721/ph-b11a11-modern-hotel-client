@@ -30,7 +30,7 @@ const HotelMap = ({ roomPromise }) => {
         const geocodedRooms = await Promise.all(
           rooms.map(async (room) => {
             const res = await fetch(
-              `http://localhost:3000/api/geocode?location=${room.location}`
+              `https://modern-hotel-server-seven.vercel.app/api/geocode?location=${room.location}`
             );
             if (
               !res.ok ||

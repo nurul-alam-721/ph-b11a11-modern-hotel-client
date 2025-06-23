@@ -24,7 +24,7 @@ const Rooms = () => {
     try {
       setLoading(true);
       const query = `?minPrice=${minPrice}&maxPrice=${maxPrice}`;
-      const res = await fetch(`http://localhost:3000/rooms${query}`);
+      const res = await fetch(`https://modern-hotel-server-seven.vercel.app/rooms${query}`);
       const data = await res.json();
       setRooms(data);
     } catch (error) {
