@@ -65,7 +65,7 @@ const MyBookingsTable = ({ bookingsData, setBookings, isLoading }) => {
       cancelButtonColor: "#3085d6",
     }).then((result) => {
       if (result.isConfirmed) {
-        axios.delete(`https://modern-hotel-server-seven.vercel.app/bookings/${id}`)
+        axios.delete(`http://localhost:3000/bookings/${id}`)
           .then((res) => {
             if (res.data.deletedCount) {
               setBookings((prev) => prev.filter((b) => b._id !== id));

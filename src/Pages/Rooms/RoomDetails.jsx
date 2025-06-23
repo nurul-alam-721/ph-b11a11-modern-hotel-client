@@ -52,7 +52,7 @@ const RoomDetails = () => {
     };
 
     axios
-      .post("https://modern-hotel-server-seven.vercel.app/bookings", bookingData)
+      .post("http://localhost:3000/bookings", bookingData)
       .then((res) => {
         if (res.data.insertedId) {
           Swal.fire({
