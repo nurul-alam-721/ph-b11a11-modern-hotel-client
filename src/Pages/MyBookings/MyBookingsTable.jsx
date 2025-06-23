@@ -121,7 +121,7 @@ const MyBookingsTable = ({ bookingsData, setBookings, isLoading }) => {
         return (
           <span
             onClick={(e) => {
-              e.stopPropagation(); // Prevent row click
+              e.stopPropagation();
               navigate(`/roomDetails/${booking.roomId}`);
             }}
             className="text-indigo-600 font-semibold hover:underline hover:text-indigo-800 transition duration-300 cursor-pointer"
@@ -216,11 +216,10 @@ const MyBookingsTable = ({ bookingsData, setBookings, isLoading }) => {
             </thead>
            <tbody>
   {table.getRowModel().rows.map((row, i) => {
-    const booking = row.original;
+
     return (
       <tr
         key={row.id}
-        onClick={() => navigate(`/roomDetails/${booking.roomId}`)}
         className={`cursor-pointer ${
           i % 2 === 0 ? "bg-gray-50" : "bg-gray-100"
         } hover:bg-indigo-50 transition`}
